@@ -7,7 +7,7 @@ We know that LEMP is an open-source web application stack which is used to devel
 1. NGINX
 2. MySQL
 3. PHP
-4. PHPmyAdmin
+4. PHPmyAdmin 
 
 ## Install Docker Compose on Ubuntu VM
 
