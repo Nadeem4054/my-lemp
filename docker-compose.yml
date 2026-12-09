@@ -5,7 +5,7 @@ services:
     build:
       context: ./.docker/nginx
       dockerfile: Dockerfile
-    image: frehman/nginximages:${BUILD_NUMBER}  #The Build Number is GitHub Actions Pipeline Number. Each build will create a new tag.
+    image: nadeem599/nginximages:${BUILD_NUMBER}  #The Build Number is GitHub Actions Pipeline Number. Each build will create a new tag.
     ports:
       - 80:80
     volumes:
@@ -17,7 +17,7 @@ services:
     build:
       context: ./.docker/php
       dockerfile: Dockerfile
-    image: frehman/phpimages:${BUILD_NUMBER}
+    image: nadeem599/phpimages:${BUILD_NUMBER}
     working_dir: /var/www/php
     volumes:
       - ./src:/var/www/php
@@ -28,7 +28,7 @@ services:
     build:
       context: ./.docker/mysql
       dockerfile: Dockerfile
-    image: frehman/mysqlimages:${BUILD_NUMBER}
+    image: nadeem599/mysqlimages:${BUILD_NUMBER}
     environment:
       MYSQL_ROOT_PASSWORD: $MYSQL_ROOT_PASSWORD
       MYSQL_ROOT_HOST: "%"
@@ -46,7 +46,7 @@ services:
    build:
      context: ./.docker/phpmyadmin
      dockerfile: Dockerfile
-   image: frehman/phpmyadminimages:${BUILD_NUMBER}
+   image: nadeem599/phpmyadminimages:${BUILD_NUMBER}
    environment:
      MYSQL_USERNAME: root
      MYSQL_ROOT_PASSWORD: $MYSQL_ROOT_PASSWORD
