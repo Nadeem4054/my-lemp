@@ -1,4 +1,6 @@
+
 name: LEMP Images on ECR
+
 on:
   push:
     branches: [main]
@@ -6,24 +8,26 @@ on:
 jobs:
   Docker-LEMP:
     runs-on: ubuntu-latest
+
     env:
       BUILD_NUMBER: ${{ github.run_number }}
+      MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
+
     steps:
       - uses: actions/checkout@v5
 
-      - uses: aws-actions/configure-aws-credentials@v6
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6
         with:
-          aws-access-key-id: ${{ secrets.DOCKERUSER }}
-          aws-secret-access-key: ${{ secrets.DOCKERPASS }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-southeast-2
 
-      - uses: aws-actions/amazon-ecr-login@v2
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
 
       - name: Build images
         run: docker compose build
 
       - name: Push images
-        run: |
-          for app in nginx php mysql phpmyadmin; do
-            docker push 868335352827.dkr.ecr.ap-southeast-2.amazonaws.com/lemp-$app:$BUILD_NUMBER
-          done
+        run: docker compose push
