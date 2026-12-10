@@ -23,4 +23,7 @@ jobs:
         run: docker compose build
 
       - name: Push images
-        run: docker compose push
+        run: |
+          for app in nginx php mysql phpmyadmin; do
+            docker push 868335352827.dkr.ecr.ap-southeast-2.amazonaws.com/lemp-$app:$BUILD_NUMBER
+          done
