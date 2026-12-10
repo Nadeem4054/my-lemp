@@ -17,7 +17,7 @@ services:
     build:
       context: ./.docker/php
       dockerfile: Dockerfile
-    image:  868335352827.dkr.ecr.ap-southeast-2.amazonaws.com/php${BUILD_NUMBER}
+    image:  868335352827.dkr.ecr.ap-southeast-2.amazonaws.com/php:${BUILD_NUMBER}
     working_dir: /var/www/php
     volumes:
       - ./src:/var/www/php
@@ -46,7 +46,7 @@ services:
    build:
      context: ./.docker/phpmyadmin
      dockerfile: Dockerfile
-   image: 868335352827.dkr.ecr.ap-southeast-2.amazonaws.com/php:BUILD_NUMBER}
+   image: 868335352827.dkr.ecr.ap-southeast-2.amazonaws.com/phpadmin:${BUILD_NUMBER}
    environment:
      MYSQL_USERNAME: root
      MYSQL_ROOT_PASSWORD: $MYSQL_ROOT_PASSWORD
