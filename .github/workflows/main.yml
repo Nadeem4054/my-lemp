@@ -1,32 +1,26 @@
-name: LEMP Server Images on Docker Hub
+name: LEMP Images on ECR
 on:
   push:
-    branches:
-    - main
+    branches: [main]
+
 jobs:
   Docker-LEMP:
     runs-on: ubuntu-latest
     env:
       BUILD_NUMBER: ${{ github.run_number }}
     steps:
-      - uses: actions/checkout@v3
-      - name: Install Docker & Docker Compose on my lemp-runner
-        run: |
-            sudo apt update
-            sudo apt install docker.io -y
-            mkdir -p ~/.docker/cli-plugins/
-            curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose
-            chmod +x ~/.docker/cli-plugins/docker-compose
-            docker compose version
-        
-      - name: Logging into the Docker Hub
-        uses: docker/login-action@v1
-        with:
-           username: ${{ secrets.DOCKERUSER }}
-           password: ${{ secrets.DOCKERPASS }}
+      - uses: actions/checkout@v5
 
-      - name: Build Docker Images with their respective tags
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-southeast-2
+
+      - uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build images
         run: docker compose build
-          
-      - name: Push Docker images to my Docker Hub Registry
-        run: docker compose push   
+
+      - name: Push images
+        run: docker compose push
