@@ -1,4 +1,4 @@
-# Build a LEMP Server with Docker Compose
+# Build a LEMP Server with  a Docker Compose
 
 ## What is LEMP?
 
